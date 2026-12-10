@@ -1,0 +1,95 @@
+.projects-page {
+    flex: 1;
+    padding-top: clamp(48px, 7vw, 80px);
+    padding-bottom: clamp(64px, 9vw, 100px);
+}
+
+.projects-header {
+    max-width: 720px;
+    margin: 0 0 28px;
+    text-align: left;
+}
+
+.projects-header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 5vw, 48px);
+}
+
+.projects-header > p:last-child {
+    margin: 0;
+    font-size: 17px;
+}
+
+.project-card {
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-primary);
+    text-align: left;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-category {
+    margin: 0 0 8px;
+    color: var(--color-accent);
+    font-size: 14px;
+}
+
+.project-card h2 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 34px);
+}
+
+.project-summary {
+    max-width: 760px;
+    margin: 0 0 24px;
+}
+
+.project-card h3 {
+    margin: 0 0 10px;
+    color: var(--color-accent);
+    font-size: 18px;
+}
+
+.project-card ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 22px;
+    color: var(--color-muted);
+}
+
+.project-card li::marker {
+    color: var(--color-accent);
+}
+
+.project-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--color-secondary-hover);
+    border-radius: 4px;
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    font-family: "Cambay", Arial, sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
