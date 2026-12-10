@@ -1,8 +1,13 @@
+import { useCallback, useState } from "react";
 import homeImage from "../assets/home.jpg";
+import AboutPopup from "./AboutPopup.jsx";
 import PropTypes from "prop-types";
 import "../styles/home.css";
 
 function Home({ setActiveTab }) {
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const closeAbout = useCallback(() => setIsAboutOpen(false), []);
+
   return (
     <main className="home">
       <section className="welcome" aria-labelledby="home-title">
@@ -16,7 +21,7 @@ function Home({ setActiveTab }) {
         <div className="welcome-content">
           <h1 id="home-title">Luigi Di Emidio</h1>
           <p className="welcome-description">
-            I build web applications and enjoy creating interactive, user-friendly interfaces.
+            I build web and native applications with interactive user-friendly interfaces. As a hobby I design and develop video games.
           </p>
           <div className="welcome-actions">
             <button
@@ -45,21 +50,35 @@ function Home({ setActiveTab }) {
           <article className="home-card">
             <h3>About me</h3>
             <p>
-              I enjoy building web applications, creating user-friendly interfaces, and exploring
+              I enjoy building applications, creating user-friendly interfaces, and exploring
               new tools and frameworks.
+            </p>
+            <button
+              className="text-link"
+              type="button"
+              onClick={() => setIsAboutOpen(true)}
+            >
+              Read more about me <span aria-hidden="true">→</span>
+            </button>
+          </article>
+          <article className="home-card home-card-accent">
+            <h3>Skills</h3>
+            <p>
+              Proficient across Python, C#, JavaScript, and Dart, with hands-on experience in React,
+              Node.js, Flutter, Unity, and Godot, plus SQL and NoSQL databases.
             </p>
             <button
               className="text-link"
               type="button"
               onClick={() => setActiveTab("skills")}
             >
-              Browse my skills <span aria-hidden="true">→</span>
+              Explore skills <span aria-hidden="true">→</span>
             </button>
           </article>
-          <article className="home-card home-card-accent">
+          <article className="home-card">
             <h3>Projects</h3>
             <p>
-              Visit the project showcase for updates as project details and links are added.
+              Visit the project showcase for a preview of my work. More project details and links are added.
             </p>
             <button
               className="text-link"
@@ -69,15 +88,10 @@ function Home({ setActiveTab }) {
               View projects <span aria-hidden="true">→</span>
             </button>
           </article>
-          <article className="home-card">
-            <h3>Contact</h3>
-            <p>Open to discussing projects, collaborations, and opportunities.</p>
-            <a className="text-link" href="mailto:luigigdiemidio@gmail.com">
-              Get in touch <span aria-hidden="true">→</span>
-            </a>
-          </article>
         </div>
       </section>
+
+      {isAboutOpen && <AboutPopup onClose={closeAbout} />}
     </main>
   );
 }

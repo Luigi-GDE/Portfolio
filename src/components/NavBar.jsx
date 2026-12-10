@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import PropTypes from "prop-types";
+import ContactPopup from "./ContactPopup.jsx";
 
 const pages = [
   { id: "home", label: "Home" },
@@ -9,6 +10,8 @@ const pages = [
 
 function NavBar({ activeTab, setActiveTab }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const closeContact = useCallback(() => setIsContactOpen(false), []);
 
   function navigateTo(page) {
     setActiveTab(page);
@@ -51,8 +54,19 @@ function NavBar({ activeTab, setActiveTab }) {
               {page.label}
             </button>
           ))}
+          <button
+            className="nav-button"
+            type="button"
+            onClick={() => {
+              setIsContactOpen(true);
+              setIsMenuOpen(false);
+            }}
+          >
+            Contact
+          </button>
         </nav>
       </div>
+      {isContactOpen && <ContactPopup onClose={closeContact} />}
     </header>
   );
 }
