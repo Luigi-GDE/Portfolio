@@ -81,6 +81,7 @@
     font-family: "Cambay", Arial, sans-serif;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .project-link:hover {

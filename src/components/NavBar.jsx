@@ -48,7 +48,11 @@ function NavBar({ activeTab, setActiveTab }) {
               className="nav-button"
               type="button"
               key={page.id}
-              aria-current={activeTab === page.id ? "page" : undefined}
+              aria-current={
+                activeTab === page.id || (page.id === "projects" && activeTab === "game")
+                  ? "page"
+                  : undefined
+              }
               onClick={() => navigateTo(page.id)}
             >
               {page.label}
@@ -72,7 +76,7 @@ function NavBar({ activeTab, setActiveTab }) {
 }
 
 NavBar.propTypes = {
-  activeTab: PropTypes.oneOf(pages.map((page) => page.id)).isRequired,
+  activeTab: PropTypes.oneOf([...pages.map((page) => page.id), "game"]).isRequired,
   setActiveTab: PropTypes.func.isRequired,
 };
 

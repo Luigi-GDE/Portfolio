@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import "../styles/projects.css";
 
 const projects = [
@@ -41,9 +42,23 @@ const projects = [
       },
     ],
   },
+  {
+    id: "space-shooter",
+    category: "COMP.5204 Enterprise · Web development",
+    title: "Space Shooter Game",
+    summary:
+      "A browser-based arcade space shooter built with HTML canvas and JavaScript for a COMP.5204 Enterprise web development course. It has been rebuilt in React and runs directly inside this portfolio.",
+    highlights: [
+      "Real-time canvas game loop with player controls, collision detection, and sound effects.",
+      "Waves of aliens, bonus ships that grant a rapid-fire power-up, and difficulty that scales over time.",
+      "Persistent high score stored in the browser.",
+    ],
+    links: [],
+    playTab: "game",
+  },
 ];
 
-function Projects() {
+function Projects({ setActiveTab }) {
   return (
     <main className="projects-page page-container">
       <header className="projects-header">
@@ -67,7 +82,15 @@ function Projects() {
               ))}
             </ul>
             <div className="project-links">
-              {project.links.map((link) => (
+              {project.playTab && (
+                <button
+                  className="project-link"
+                  type="button"
+                  onClick={() => setActiveTab(project.playTab)}
+                >
+                  Play the game <span aria-hidden="true">→</span>
+                </button>
+              )}              {project.links.map((link) => (
                 <a
                   className="project-link"
                   href={link.href}
@@ -85,5 +108,9 @@ function Projects() {
     </main>
   );
 }
+
+Projects.propTypes = {
+  setActiveTab: PropTypes.func.isRequired,
+};
 
 export default Projects;
